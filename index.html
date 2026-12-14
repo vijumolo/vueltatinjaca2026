@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta de resultados y diplomas de la Vuelta a Tinjacá 2026. Filtra por categoría, ciudad, nombre o placa.">
+  <meta name="theme-color" content="#24222a">
+  <title>Vuelta a Tinjacá 2026 · Resultados y diplomas</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#resultados">Saltar a resultados</a>
+
+  <header class="hero" id="inicio">
+    <div class="hero__photo" aria-hidden="true"></div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="hero__streak" aria-hidden="true"></div>
+
+    <div class="container hero__inner">
+      <nav class="topbar" aria-label="Navegación principal">
+        <a class="brand" href="#inicio" aria-label="Vuelta a Tinjacá 2026, inicio">
+          <span class="brand__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="5.5" cy="17.5" r="3.5"></circle>
+              <circle cx="18.5" cy="17.5" r="3.5"></circle>
+              <path d="M5.5 17.5 9 9h5l4.5 8.5M9 9 7.5 5.5H5M9 9l4.5 8.5M14 9h4"></path>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <strong>Vuelta a Tinjacá</strong>
+            <span>Resultados y diplomas · 2026</span>
+          </span>
+        </a>
+        <a class="topbar__link" href="#resultados" aria-label="Explorar resultados">
+          <span>Explorar resultados</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="m19 12-7 7-7-7"></path>
+          </svg>
+        </a>
+      </nav>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow"><span aria-hidden="true"></span>Resultados y diplomas</p>
+        <h1>
+          <span class="hero__pre">Vuelta a</span>
+          <span class="hero__name">Tinjacá</span>
+          <span class="hero__year">2026</span>
+        </h1>
+        <p class="hero__lead">Clasificación por categorías y certificados de participación. Filtra, consulta y abre el diploma de cada deportista.</p>
+      </div>
+
+      <div class="hero__metrics" role="group" aria-label="Datos generales de la prueba">
+        <div class="metric">
+          <span class="metric__label">Deportistas</span>
+          <span class="metric__value">105</span>
+          <span class="metric__sub">resultados y diplomas</span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">Categorías</span>
+          <span class="metric__value">8</span>
+          <span class="metric__sub">en la clasificación</span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">Distancia total</span>
+          <span class="metric__value">38.4 km</span>
+          <span class="metric__sub">según el PDF</span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">Vel. promedio</span>
+          <span class="metric__value">17.4 km/h</span>
+          <span class="metric__sub">según el PDF</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="explorer" id="resultados" aria-labelledby="resultadosTitulo">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__title">
+            <p class="eyebrow eyebrow--dark">Explora la clasificación</p>
+            <h2 id="resultadosTitulo">Resultados por deportista</h2>
+          </div>
+          <p class="section-head__note">Busca por nombre, placa, ciudad o categoría. Abre el diploma de cada participante para verlo en grande.</p>
+        </div>
+
+        <section class="filters" aria-label="Filtros de resultados">
+          <div class="filters__top">
+            <div class="field field--search">
+              <label for="searchInput">Buscar deportista</label>
+              <div class="search-box">
+                <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="6.5"></circle>
+                  <path d="m16 16 4.5 4.5"></path>
+                </svg>
+                <input id="searchInput" type="search" placeholder="Nombre, placa, ciudad o categoría" autocomplete="off" spellcheck="false">
+                <button class="search-box__clear" id="clearSearch" type="button" aria-label="Borrar búsqueda" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="m6 6 12 12M18 6 6 18"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <button class="btn btn--text" id="resetFilters" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              Limpiar filtros
+            </button>
+          </div>
+
+          <fieldset class="filter-group">
+            <legend>Categoría</legend>
+            <div class="chips" id="categoryChips" role="group" aria-label="Filtrar por categoría"></div>
+          </fieldset>
+
+          <div class="filters__bottom">
+            <div class="field">
+              <label for="citySelect">Ciudad</label>
+              <div class="select-wrap">
+                <select id="citySelect">
+                  <option value="">Todas las ciudades</option>
+                </select>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="field">
+              <label for="sortSelect">Ordenar por</label>
+              <div class="select-wrap">
+                <select id="sortSelect">
+                  <option value="general">Posición general</option>
+                  <option value="category">Categoría y puesto</option>
+                  <option value="name">Nombre (A–Z)</option>
+                  <option value="dorsal">Número de placa</option>
+                </select>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </div>
+            </div>
+            <label class="toggle" for="podiumFilter">
+              <input id="podiumFilter" type="checkbox">
+              <span class="toggle__track" aria-hidden="true"><span class="toggle__thumb"></span></span>
+              <span class="toggle__text">
+                <strong>Solo podios</strong>
+                <small>Top 3 de cada categoría</small>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <div class="results-toolbar">
+          <p class="results-count" id="resultsCount" role="status" aria-live="polite">Cargando resultados…</p>
+        </div>
+
+        <div class="results-list" id="resultsList"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-state__mark" aria-hidden="true">0</div>
+          <h3>Sin resultados</h3>
+          <p>No encontramos deportistas con los filtros seleccionados. Prueba con otra categoría, ciudad o término de búsqueda.</p>
+          <button class="btn btn--yellow" id="emptyReset" type="button">Limpiar filtros</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <p class="eyebrow eyebrow--light">Consulta de resultados</p>
+        <h2>Vuelta a Tinjacá <span>2026</span></h2>
+        <p>Resultados y diplomas de la clasificación por categorías, construidos a partir de los dos PDF suministrados.</p>
+      </div>
+
+      <div class="footer__block">
+        <h3>Datos de la prueba</h3>
+        <dl class="info-list">
+          <div>
+            <dt>Fecha</dt>
+            <dd>13.12.2026</dd>
+          </div>
+          <div>
+            <dt>Lugar</dt>
+            <dd>Tinjacá - Boyacá</dd>
+          </div>
+          <div>
+            <dt>Distancia total</dt>
+            <dd>38.4 km</dd>
+          </div>
+          <div>
+            <dt>Vel. promedio</dt>
+            <dd>17.4 km/h</dd>
+          </div>
+          <div>
+            <dt>Tiempo del primero</dt>
+            <dd>2:11:55</dd>
+          </div>
+          <div>
+            <dt>Deportistas</dt>
+            <dd>105</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="footer__block">
+        <h3>Fuentes</h3>
+        <ul class="source-list">
+          <li>
+            <a href="fuentes/ETAPA%20POR%20CATEGORIAS.pdf" target="_blank" rel="noopener">
+              <span class="source-list__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <path d="M14 2v6h6M8 13h8M8 17h6"></path>
+                </svg>
+              </span>
+              <span>
+                <strong>ETAPA POR CATEGORIAS.pdf</strong>
+                <small>Clasificación · 3 páginas</small>
+              </span>
+              <svg class="source-list__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9"></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>Los nombres, tiempos, posiciones y categorías se muestran tal como figuran en los PDF. Cuando el PDF no registra un dato (por ejemplo, «/-1» en la posición de P. Control o una ciudad en blanco), se indica como «Sin registro». Los diplomas se visualizan como imagen de su página correspondiente en <em>DIPLOMAS.pdf</em>.</p>
+    </div>
+  </footer>
+
+  <dialog class="diploma-dialog" id="diplomaDialog" aria-labelledby="dialogTitle">
+    <button class="dialog__close" id="dialogClose" type="button" aria-label="Cerrar diploma">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <path d="m6 6 12 12M18 6 6 18"></path>
+      </svg>
+    </button>
+
+    <div class="dialog__layout">
+      <div class="dialog__media">
+        <img id="dialogImage" src="" alt="" width="1584" height="1224">
+      </div>
+
+      <div class="dialog__body">
+        <div class="dialog__intro">
+          <span class="page-pill" id="dialogPage"></span>
+          <span class="eyebrow eyebrow--dark">Diploma de participación</span>
+          <span class="category-chip" id="dialogCategory"></span>
+          <h2 id="dialogTitle"></h2>
+          <p class="dialog__meta" id="dialogMeta"></p>
+        </div>
+
+        <div class="general-position">
+          <div>
+            <span>Posición general</span>
+            <small>Según el diploma</small>
+          </div>
+          <p><strong id="dialogGeneralPosition"></strong><span id="dialogGeneralTotal"></span></p>
+        </div>
+
+        <dl class="detail-grid">
+          <div>
+            <dt>Posición por categoría</dt>
+            <dd id="dialogCategoryPosition"></dd>
+          </div>
+          <div>
+            <dt>Posición P. Control</dt>
+            <dd id="dialogControlPosition"></dd>
+          </div>
+          <div>
+            <dt>Tiempo P. Control</dt>
+            <dd id="dialogControlTime"></dd>
+          </div>
+          <div>
+            <dt>Tiempo final</dt>
+            <dd id="dialogFinalTime"></dd>
+          </div>
+          <div>
+            <dt>Diferencia</dt>
+            <dd id="dialogDiff"></dd>
+          </div>
+          <div>
+            <dt>Ciudad</dt>
+            <dd id="dialogCity"></dd>
+          </div>
+        </dl>
+
+        <div class="dialog__actions">
+          <a class="btn btn--yellow" id="downloadDiploma" href="#" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"></path>
+              <path d="m7 10 5 5 5-5M4 21h16"></path>
+            </svg>
+            Descargar diploma
+          </a>
+        </div>
+
+        <p class="source-note">
+          Resultado: <a id="dialogResultLink" href="#" target="_blank" rel="noopener">ETAPA POR CATEGORIAS.pdf</a>, página <span id="dialogResultPage"></span>.
+        </p>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">Esta aplicación necesita JavaScript para filtrar los resultados y mostrar los diplomas.</div>
+  </noscript>
+
+  <script src="data/athletes.js" charset="utf-8"></script>
+  <script src="app.js" charset="utf-8"></script>
+</body>
+</html>
